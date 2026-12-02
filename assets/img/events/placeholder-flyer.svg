@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- FLYER DE EJEMPLO: reemplázalo por el flyer real del evento (JPG 4:5, ej. 1080x1350) -->
+  <defs>
+    <radialGradient id="g" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#b3261e"/>
+      <stop offset=".45" stop-color="#4a0f0b"/>
+      <stop offset="1" stop-color="#0a0605"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <g fill="none" stroke="#ff7a3d" stroke-opacity=".35">
+    <circle cx="400" cy="380" r="150"/>
+    <circle cx="400" cy="380" r="210"/>
+    <circle cx="400" cy="380" r="270"/>
+  </g>
+  <text x="400" y="400" text-anchor="middle" fill="#f4ece4" font-family="Georgia, 'Times New Roman', serif" font-size="96" letter-spacing="6">ALLEGRA</text>
+  <text x="400" y="450" text-anchor="middle" fill="#f4ece4" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="14">BOLIVIA</text>
+  <text x="400" y="820" text-anchor="middle" fill="#e8b65f" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="8">FLYER PRÓXIMAMENTE</text>
+  <text x="400" y="865" text-anchor="middle" fill="#f4ece4" fill-opacity=".6" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="4">LATIN HOUSE · SANTA CRUZ</text>
+</svg>

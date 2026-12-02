@@ -1,0 +1,32 @@
+# Configuración de Netlify para Allegra Bolivia (no hace falta tocarlo)
+
+[build]
+  publish = "."        # la web está en la carpeta principal, sin compilar nada
+
+# Eventos y DJs siempre frescos: un evento nuevo se ve al instante
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Fotos y vídeos: se guardan 1 día en el móvil para que cargue rápido
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
