@@ -89,5 +89,5 @@ Si añades `placeholder: true` a un evento, aparece con la etiqueta "Ejemplo".
 3. Queda en `https://tu-usuario.github.io/nombre-repo/`.
 
 ### Después de publicar
-- En `index.html` cambia `https://allegrabolivia.com/` por tu dominio real (etiquetas `canonical`, `og:url`, `og:image` y el bloque JSON-LD). Así la vista previa con foto funciona al compartir el link por WhatsApp o Instagram.
+- En `index.html` si cambias de dominio, reemplaza `https://allegra-web.netlify.app/` por el nuevo (etiquetas `canonical`, `og:url`, `og:image` y el bloque JSON-LD). Así la vista previa con foto funciona al compartir el link por WhatsApp o Instagram.
 - Puedes conectar un dominio propio (ej. `allegrabolivia.com`) desde Netlify o Vercel.
