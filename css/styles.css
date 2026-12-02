@@ -493,6 +493,7 @@ strong { font-weight: 600; color: var(--gold); }
   transition: transform .35s var(--ease), box-shadow .35s;
 }
 .wa-float .icon { width: 26px; height: 26px; }
+.has-host-badge .wa-float { bottom: calc(76px + env(safe-area-inset-bottom)); }
 .wa-float::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--wa);
   animation: ring 2.4s infinite; pointer-events: none;

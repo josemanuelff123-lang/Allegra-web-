@@ -29,6 +29,15 @@
     a.setAttribute("rel", "noopener");
   });
 
+  /* ---------- Si Netlify muestra su etiqueta "Powered by Netlify" abajo a la
+     derecha, subimos el botón de WhatsApp para que no se tapen ---------- */
+  function checkNetlifyBadge() {
+    document.body.classList.toggle("has-host-badge", !!document.getElementById("nl-badge-frame"));
+  }
+  checkNetlifyBadge();
+  window.addEventListener("load", checkNetlifyBadge);
+  setTimeout(checkNetlifyBadge, 2500);
+
   /* ---------- Header + menú móvil ---------- */
   var header = $(".site-header");
   var toggle = $(".nav-toggle");
