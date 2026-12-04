@@ -215,7 +215,10 @@
     if (upcomingEv) {
       actions = ev.estado === "sold-out"
         ? '<a class="btn btn--ghost" href="' + waLink(ev) + '" target="_blank" rel="noopener">' + ICON("i-whatsapp") + " Lista de espera</a>"
-        : '<a class="btn btn--solid" href="' + waLink(ev) + '" target="_blank" rel="noopener">' + ICON("i-whatsapp") + " Comprar entradas / Reservar mesa</a>";
+        : ev.entradas
+          ? '<a class="btn btn--solid" href="' + esc(ev.entradas) + '" target="_blank" rel="noopener">' + ICON("i-ticket") + " Comprar entradas</a>" +
+            '<a class="btn btn--ghost" href="' + waLink(ev) + '" target="_blank" rel="noopener">' + ICON("i-whatsapp") + " Reservar mesa</a>"
+          : '<a class="btn btn--solid" href="' + waLink(ev) + '" target="_blank" rel="noopener">' + ICON("i-whatsapp") + " Comprar entradas / Reservar mesa</a>";
     } else {
       actions = hasGallery
         ? '<button class="btn btn--ghost" type="button" data-gallery="' + esc(ev.id) + '">' + ICON("i-camera") + " Ver galería · " + ev.galeria.fotos + " fotos</button>"
@@ -283,6 +286,22 @@
     }
     return '<div class="events-empty"><h3>Sin eventos anteriores</h3></div>';
   }
+
+  /* Botones generales de entradas (menú y portada): si el próximo evento tiene link
+     de venta (campo "entradas"), llevan directo ahí; si no, siguen yendo a WhatsApp. */
+  (function () {
+    var next = events.filter(function (e) { return isUpcoming(e) && e.entradas && e.estado !== "sold-out"; })
+      .sort(function (a, b) { return parseDate(a.fecha) - parseDate(b.fecha); })[0];
+    if (!next) return;
+    document.querySelectorAll("[data-tickets]").forEach(function (a) {
+      a.href = next.entradas;
+      var label = a.getAttribute("data-tickets-label");
+      var span = a.querySelector("span");
+      if (span) span.textContent = label; else a.textContent = label;
+      var use = a.querySelector("use");
+      if (use) use.setAttribute("href", "#i-ticket");
+    });
+  })();
 
   function render(kind, animate) {
     var data = kind === "upcoming" ? upcoming : past;
@@ -434,7 +453,9 @@
     if (a.spotify) links += '<a class="btn btn--spotify" href="' + esc(a.spotify) + '" target="_blank" rel="noopener">' + ICON("i-spotify") + " Escuchar en Spotify</a>";
     if (a.instagram) links += '<a class="btn btn--ghost" href="' + esc(a.instagram) + '" target="_blank" rel="noopener">' + ICON("i-instagram") + " Instagram</a>";
     var buy = ev && isUpcoming(ev) && ev.estado !== "sold-out"
-      ? '<a class="btn btn--solid" href="' + waLink(ev) + '" target="_blank" rel="noopener">' + ICON("i-whatsapp") + " Entradas para " + esc(ev.nombre) + "</a>"
+      ? (ev.entradas
+          ? '<a class="btn btn--solid" href="' + esc(ev.entradas) + '" target="_blank" rel="noopener">' + ICON("i-ticket") + " Entradas para " + esc(ev.nombre) + "</a>"
+          : '<a class="btn btn--solid" href="' + waLink(ev) + '" target="_blank" rel="noopener">' + ICON("i-whatsapp") + " Entradas para " + esc(ev.nombre) + "</a>")
       : "";
 
     amContent.innerHTML =

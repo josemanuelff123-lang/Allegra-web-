@@ -50,6 +50,10 @@ Después entra en http://localhost:5173. También puedes hacer doble clic en `in
 3. Guarda el flyer en `assets/img/events/` con el mismo nombre que pusiste en `flyer`.
 4. **No hace falta moverlo de sección.** La web compara la fecha con hoy y lo muestra sola en *Próximos* o en *Anteriores*. El día del evento sigue en "Próximos" hasta las 06:00 del día siguiente.
 5. El botón **"Comprar entradas / Reservar mesa"** abre WhatsApp con un mensaje que ya incluye el nombre y la fecha del evento.
+6. Si las entradas se venden por internet (Ventik u otra), añade al evento `entradas: "https://..."`. Entonces:
+   - el evento muestra **"Comprar entradas"** (va al link) y **"Reservar mesa"** (va a WhatsApp);
+   - los botones de entradas del menú y de la portada llevan directo a ese link mientras el evento sea el próximo;
+   - cuando el evento pasa, vuelven solos a WhatsApp.
 
 El flyer puede ser vertical de post (4:5) o de historia (9:16): siempre se ve completo, sin recortes.
 

@@ -47,6 +47,7 @@ window.ALLEGRA_EVENTS = [
     lugar: "Fexpocruz",
     lineup: ["Conrado (Argentina)", "RNST", "Becé"],
     flyer: "assets/img/events/2027-01-summer-season.jpg?v=3",
+    entradas: "https://allegra.ventik.com/Allegra-Summer-Season-02-01-2027",   // link de venta de entradas (Ventik)
     estado: "disponible",
     /* Mesas: precio en bolivianos (Bs). "nota" se muestra debajo de la lista */
     mesas: {
