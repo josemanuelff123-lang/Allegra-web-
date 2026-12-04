@@ -46,7 +46,7 @@ window.ALLEGRA_EVENTS = [
     horaFin: "04:00",
     lugar: "Fexpocruz",
     lineup: ["Conrado (Argentina)", "RNST", "Becé"],
-    flyer: "assets/img/events/2027-01-summer-season.jpg",
+    flyer: "assets/img/events/2027-01-summer-season.jpg?v=2",
     estado: "disponible",
     /* Mesas: precio en bolivianos (Bs). "nota" se muestra debajo de la lista */
     mesas: {
