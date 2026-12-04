@@ -253,11 +253,14 @@
         '<div class="event-media" style="--flyer:url(\'' + esc(new URL(ev.flyer || "assets/img/events/placeholder-flyer.svg", document.baseURI).href) + '\')">' +
           '<img src="' + esc(ev.flyer || "assets/img/events/placeholder-flyer.svg") + '" alt="Flyer de ' + esc(ev.nombre) + '" loading="lazy" width="864" height="1080">' +
           '<div class="event-date" aria-hidden="true"><span class="d">' + String(d.getDate()).padStart(2, "0") + '</span><span class="m">' + MONTHS[d.getMonth()] + '</span><span class="y">' + d.getFullYear() + "</span></div>" +
-          badgeFor(ev, upcomingEv) +
           (ev.placeholder ? '<span class="badge badge--example">Ejemplo</span>' : "") +
         "</div>" +
         '<div class="event-body">' +
-          (ev.colaboracion ? '<p class="event-collab">' + esc(ev.colaboracion) + "</p>" : "") +
+          /* la etiqueta va aquí y no sobre el flyer, para no tapar textos del diseño */
+          '<div class="event-top">' +
+            (ev.colaboracion ? '<p class="event-collab">' + esc(ev.colaboracion) + "</p>" : "<span></span>") +
+            badgeFor(ev, upcomingEv) +
+          "</div>" +
           '<h3 class="event-name">' + esc(ev.nombre) + "</h3>" +
           '<div class="event-meta">' +
             "<span>" + ICON("i-calendar") + '<time datetime="' + esc(ev.fecha) + '">' + longDate(ev) + "</time>" + (time ? " · " + esc(time) : "") + "</span>" +

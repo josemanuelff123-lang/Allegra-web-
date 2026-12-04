@@ -355,6 +355,9 @@ strong { font-weight: 600; color: var(--gold); }
 .badge--live { border-color: rgba(37, 211, 102, .6); color: #8ff0b4; }
 .badge--live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--wa); margin-right: 7px; vertical-align: 1px; animation: pulse 1.6s infinite; }
 .badge--hot { border-color: rgba(255, 107, 44, .7); color: #ffb08a; }
+/* Dentro de la ficha (debajo del flyer), alineada con la colaboración */
+.event-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.event-top .badge { position: static; flex-shrink: 0; }
 .badge--soldout { background: var(--red); border-color: var(--red); color: #fff; }
 .badge--done { color: var(--muted); }
 .badge--example { left: 14px; right: auto; top: auto; bottom: 14px; background: var(--gold); color: #1b1006; border-color: var(--gold); }
